@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP VFX Ecosystem — Knowledge Graphs</title>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--bd:#30363d;--fg:#c9d1d9;--mut:#8b949e;--acc:#58a6ff;--ok:#3fb950;--warn:#d29922}
+*{box-sizing:border-box}
+body{font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--bg);color:var(--fg);margin:0;padding:0 1rem 4rem}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font-size:1.7rem;margin:1.6rem 0 .2rem}
+.sub{color:var(--mut);margin:.2rem 0 1.2rem}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}
+th,td{border:1px solid var(--bd);padding:.45rem .7rem;text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--panel)}tfoot td{font-weight:600;background:var(--panel)}
+.verdict{background:rgba(63,185,80,.1);border:1px solid var(--ok);border-radius:8px;padding:.9rem 1.1rem;margin:1rem 0}
+.note{background:rgba(210,153,34,.1);border:1px solid var(--warn);border-radius:8px;padding:.8rem 1.1rem;margin:1rem 0;font-size:.92rem}
+.card{background:var(--panel);border:1px solid var(--bd);border-radius:10px;padding:1.1rem 1.3rem;margin:1.1rem 0}
+.card h2{margin:.1rem 0 .2rem;font-size:1.2rem}
+.stats{color:var(--mut);font-size:.9rem;margin:.2rem 0 .8rem}
+.btn{display:inline-block;background:#21262d;border:1px solid var(--bd);border-radius:6px;padding:.45rem .85rem;margin:.2rem .4rem .2rem 0;color:var(--acc);font-size:.9rem}
+.btn:hover{background:#2d333b;text-decoration:none}
+footer{color:var(--mut);font-size:.85rem;margin-top:2rem;border-top:1px solid var(--bd);padding-top:1rem}
+code{background:#21262d;padding:.1rem .35rem;border-radius:4px}
+</style></head><body><div class="wrap">
+<h1>MCP VFX Ecosystem — Knowledge Graphs</h1>
+<p class="sub">Interactive code-structure graphs (AST) for the three MCP servers &middot; auto-rebuilt and published by GitHub Actions on every push that touches <code>src/**</code></p>
+
+<div class="verdict">
+<b>&#10003; All graphs healthy.</b> 1214 nodes / 2613 edges across the three servers, grouped into 66 communities.
+Fully connected except 2 benign package <code>__init__.py</code> markers in flame-mcp (no functions/classes &rarr; no AST edges; not dead code).
+</div>
+
+<table><thead><tr><th>server</th><th>nodes</th><th>edges</th><th>communities</th><th>isolated</th><th>graph</th></tr></thead>
+<tbody>
+<tr><td>fpt-mcp</td><td>505</td><td>1302</td><td>30</td><td>0</td><td><a href="https://abrahamadsk.github.io/fpt-mcp/">open</a></td></tr>
+<tr><td>maya-mcp</td><td>309</td><td>592</td><td>13</td><td>0</td><td><a href="https://abrahamadsk.github.io/maya-mcp/">open</a></td></tr>
+<tr><td>flame-mcp</td><td>400</td><td>719</td><td>23</td><td>2*</td><td><a href="https://abrahamadsk.github.io/flame-mcp/">open</a></td></tr>
+</tbody>
+<tfoot><tr><td>total</td><td>1214</td><td>2613</td><td>66</td><td>2*</td><td></td></tr></tfoot>
+</table>
+<p class="sub">* both isolated nodes are package <code>__init__.py</code> markers — expected, not dead code.</p>
+
+<section class="card">
+  <h2>fpt-mcp</h2>
+  <div class="stats">ShotGrid / Flow Production Tracking client &middot; 505 nodes &middot; 30 communities</div>
+  <a class="btn" href="https://abrahamadsk.github.io/fpt-mcp/">&#9673; Interactive graph</a>
+  <a class="btn" href="https://abrahamadsk.github.io/fpt-mcp/GRAPH_REPORT.md">&#9636; Report (md)</a>
+</section>
+<section class="card">
+  <h2>maya-mcp</h2>
+  <div class="stats">Autodesk Maya automation via Command Port &middot; 309 nodes &middot; 13 communities</div>
+  <a class="btn" href="https://abrahamadsk.github.io/maya-mcp/">&#9673; Interactive graph</a>
+  <a class="btn" href="https://abrahamadsk.github.io/maya-mcp/GRAPH_REPORT.md">&#9636; Report (md)</a>
+</section>
+<section class="card">
+  <h2>flame-mcp</h2>
+  <div class="stats">Autodesk Flame compositing via bridge &middot; 400 nodes &middot; 23 communities</div>
+  <a class="btn" href="https://abrahamadsk.github.io/flame-mcp/">&#9673; Interactive graph</a>
+  <a class="btn" href="https://abrahamadsk.github.io/flame-mcp/GRAPH_REPORT.md">&#9636; Report (md)</a>
+</section>
+
+<div class="note">
+<b>Community names:</b> the live graphs name communities with Gemini only when each repo has a <code>GEMINI_API_KEY</code> Actions secret. Until it is set they show generic <code>Community N</code> (the graph structure, sizes and layout are unaffected). Add the secret to fpt-mcp / maya-mcp / flame-mcp and the next push (or a manual re-run) names them.
+</div>
+
+<footer>
+Built with <a href="https://github.com/safishamsi/graphify">graphify</a> (AST extraction, code-only) &middot; force-directed layout tuned for fewer edge crossings &middot;
+each graph also redeploys automatically when its server's <code>src/**</code> changes.
+</footer>
+</div></body></html>
